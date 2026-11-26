@@ -1,0 +1,14 @@
+Metric,Value
+Original Rows,500000.0
+Rows After Duplicate Removal,499022.0
+Control Rows,302027.0
+Treatment Rows,196995.0
+Control Conversions,364.0
+Treatment Conversions,287.0
+Control ROC-AUC,0.8923231771431115
+Treatment ROC-AUC,0.8827214253416062
+Mean Uplift,-0.02124887366263935
+Median Uplift,-0.028224874441199706
+Positive Uplift Count,37602.0
+Negative Uplift Count,62203.0
+Zero Uplift Count,0.0

@@ -1,0 +1,11 @@
+Metric,Value
+Qini_Coefficient,1376417.2902584332
+Overall_Treatment_Conversion_Rate,0.0014467372268331684
+Overall_Control_Conversion_Rate,0.001208489222924875
+Overall_Observed_Uplift,0.00023824800390829333
+Top_1pct_Incremental_Conversions,0.21478873239436602
+Top_5pct_Incremental_Conversions,5.037437005039597
+Top_10pct_Incremental_Conversions,8.91449750043096
+Top_20pct_Incremental_Conversions,13.082655935613682
+Top_30pct_Incremental_Conversions,16.177615836415054
+Top_50pct_Incremental_Conversions,14.708361332437363

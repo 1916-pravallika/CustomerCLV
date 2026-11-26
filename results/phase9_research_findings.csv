@@ -1,0 +1,7 @@
+Finding,Evidence,Interpretation
+Risk-only targeting concentrates higher-risk customers.,Top 10% average risk = 0.7300,Risk modeling identifies customers with stronger predicted retention-risk behavior.
+Value-only targeting concentrates high-value customers.,Top 10% average value = 76.24; high-value concentration = 100.0%,Value scoring identifies customers with higher relative customer value.
+Risk and value provide complementary targeting information.,"Risk + Value top 10%: risk = 0.6958, value = 66.89",Combining the dimensions creates a balanced targeting population.
+High-risk/high-value customers form a substantial segment.,3176 customers (31.76%).,This segment can be prioritized when both retention risk and customer value matter.
+External uplift modeling demonstrates treatment-response heterogeneity.,Criteo targeting analysis shows different observed treatment-control differences across uplift-ranked groups.,Treatment responsiveness can add a decision dimension when valid treatment/control data are available.
+Individual banking uplift cannot be directly estimated from the available banking data.,The banking dataset does not contain randomized treatment/control outcomes.,Criteo uplift scores should not be assigned directly to banking customers.

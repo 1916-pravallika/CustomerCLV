@@ -1,0 +1,12 @@
+Metric,Value
+Treatment_Model_ROC_AUC,0.8827214253416062
+Control_Model_ROC_AUC,0.8923231771431115
+Treatment_Conversion_Rate,0.0014467372268331684
+Control_Conversion_Rate,0.001208489222924875
+Observed_Uplift,0.00023824800390829333
+Positive_Uplift_Count,37602.0
+Negative_Uplift_Count,62203.0
+Zero_Uplift_Count,0.0
+Average_Predicted_Uplift,-0.021248873662639358
+Maximum_Predicted_Uplift,0.7457297099864534
+Minimum_Predicted_Uplift,-0.7044188535281446

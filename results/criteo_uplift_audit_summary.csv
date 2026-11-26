@@ -1,0 +1,13 @@
+Metric,Value
+Rows,500000.0
+Columns,16.0
+Missing Values,0.0
+Duplicate Rows,978.0
+Control Count,302711.0
+Treatment Count,197289.0
+Control Conversion Rate,0.0012024670395195418
+Treatment Conversion Rate,0.0014547187121430997
+Control Visit Rate,0.04548232472556333
+Treatment Visit Rate,0.06314594326090152
+Control Exposure Rate,0.0
+Treatment Exposure Rate,0.028303656057864352

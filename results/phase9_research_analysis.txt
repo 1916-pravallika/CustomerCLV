@@ -1,0 +1,98 @@
+
+CUSTOMER RETENTION ANALYTICS
+PHASE 9 - RESEARCH ANALYSIS
+
+RESEARCH QUESTION
+Can integrating retention-risk probability, relative customer value, and treatment-response information provide a more comprehensive framework for retention-targeting decisions than using a single customer measure?
+
+============================================================
+CUSTOMER SEGMENTATION
+============================================================
+
+
+
+The analysis provides evidence that retention risk and customer value
+represent complementary dimensions for customer prioritization.
+
+The retention-risk component identifies customers according to their
+estimated likelihood of future behavioral deterioration.
+
+The predicted-future-value component provides a second dimension for
+distinguishing customers according to expected future spending.
+
+Combining these dimensions produces a four-group priority matrix:
+High Risk - High Value, High Risk - Lower Value, Lower Risk - High
+Value, and Lower Risk - Lower Value.
+
+This provides a broader decision framework than using only one
+customer measure because the same customer can have high estimated
+risk but relatively low predicted value, or relatively high predicted
+value but lower estimated risk.
+
+The K-Prototypes segmentation adds another behavioral perspective by
+grouping customers according to numerical behavioral features and
+account type.
+
+The Criteo two-model uplift experiment provides evidence that
+treatment response can vary across customers and that uplift-based
+ranking can identify groups with different observed treatment-control
+differences.
+
+However, the banking dataset does not contain randomized treatment and
+control outcomes. Therefore, individual Criteo uplift predictions
+cannot be assigned to banking customers, and the causal incremental
+effect of treatment targeting cannot be established for the banking
+population.
+
+Therefore, the current study supports an integrated risk-and-value
+prioritization framework for the banking data, while treatment-response
+modeling is demonstrated separately using the Criteo experimental
+dataset.
+
+
+============================================================
+STUDY LIMITATIONS
+============================================================
+
+1. The banking dataset does not contain an explicit observed churn label.
+2. The retention target is a future behavioral risk proxy based on transaction change.
+3. Exact future spending is difficult to predict with the available historical features.
+4. The future-value model performs close to the mean baseline.
+5. The banking dataset does not contain randomized treatment/control outcomes.
+6. Individual-level Criteo uplift scores cannot be transferred to banking customers.
+7. Causal retention improvement cannot be established from the current banking data.
+8. The K-Prototypes K=4 solution is a practical and interpretable segmentation choice, not a proof of globally optimal clustering.
+
+
+============================================================
+FINAL RESEARCH CONCLUSION
+============================================================
+
+
+
+The project demonstrates a multi-dimensional customer prioritization
+framework that combines behavioral segmentation, retention-risk
+estimation, predicted future value, and an externally evaluated
+treatment-response component.
+
+For the banking dataset, the integrated priority engine successfully
+combines retention risk and predicted future value into customer-level
+priority groups.
+
+The results show that risk-only and value-only approaches emphasize
+different customer characteristics, while the integrated approach
+captures both dimensions.
+
+The Criteo experiment additionally demonstrates that treatment response
+can vary across customers and can be evaluated using a two-model uplift
+framework.
+
+However, because randomized treatment outcomes are unavailable for the
+banking customers, the current study does not establish a causal
+incremental benefit from adding individual-level uplift predictions to
+the banking prioritization system.
+
+Overall, the findings support the use of an integrated risk-and-value
+framework for retention prioritization, with uplift modeling serving as
+a separate experimental component until suitable treatment-response
+data becomes available for the target customer population.

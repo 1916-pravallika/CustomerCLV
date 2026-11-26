@@ -1,0 +1,4 @@
+Strategy_A,Strategy_B,Top_10_Overlap_Count,Top_10_Overlap_Percentage,Top_10_Jaccard_Similarity,Top_20_Overlap_Count,Top_20_Overlap_Percentage,Top_20_Jaccard_Similarity
+Risk Only,Value Only,221,22.1,0.12422709387296234,601,30.049999999999997,0.17681671079729333
+Risk Only,Risk + Value,736,73.6,0.5822784810126582,1494,74.7,0.596169193934557
+Value Only,Risk + Value,396,39.6,0.24688279301745636,1054,52.7,0.3577732518669382

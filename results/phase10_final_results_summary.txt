@@ -1,0 +1,61 @@
+CUSTOMER RETENTION ANALYTICS
+PHASE 10 - FINAL RESULTS SUMMARY
+======================================================================
+
+PROJECT SUMMARY
+----------------------------------------------------------------------
+Total customers: 10000
+High priority: 1000
+Medium priority: 2300
+Lower priority: 6700
+High Risk + High Value: 2354 (23.54%)
+
+FINAL FINDINGS
+----------------------------------------------------------------------
+1. K-Prototypes identified four interpretable customer segments.
+2. The HGB Classifier was implemented as the PPT-specified retention-risk model.
+3. Logistic Regression achieved the highest ROC-AUC among the compared retention models.
+4. Random Forest achieved the highest PR-AUC among the compared retention models.
+5. The HGB future-value model performed close to the mean baseline, indicating limited predictability of exact future spending.
+6. The two-model uplift experiment on the Criteo dataset demonstrated variation in treatment response across ranked customer groups.
+7. The banking priority engine combines retention risk and predicted future value into a customer-level priority score.
+8. 2354 customers (23.54%) were classified as High Risk - High Value.
+9. Risk-only, value-only and risk-plus-value strategies emphasize different customer characteristics.
+10. Criteo uplift predictions were not assigned to banking customers because randomized treatment/control outcomes are unavailable for the banking dataset.
+11. The current data does not establish a causal incremental retention benefit from individual-level uplift targeting for banking customers.
+
+FINAL RESEARCH CONCLUSION
+----------------------------------------------------------------------
+
+The project developed and evaluated a multi-dimensional customer
+prioritization framework based on behavioral segmentation,
+retention-risk estimation, predicted future value and treatment-response
+modeling.
+
+For the banking dataset, the integrated priority engine combines
+retention risk and predicted future value to distinguish customers
+across four priority groups. This provides a broader targeting
+framework than considering risk or value independently.
+
+The retention experiments show that different models provide different
+trade-offs across ROC-AUC, PR-AUC, recall and other classification
+metrics. The HGB model was retained because it is the model specified
+in the proposed architecture.
+
+The future-value experiment showed that exact future spending is
+difficult to predict from the available historical features, with the
+HGB model performing slightly worse than the mean baseline.
+
+The Criteo experiment demonstrates that treatment response can vary
+across customers and that a two-model uplift approach can identify
+groups with different observed treatment-control differences.
+
+However, randomized treatment outcomes are unavailable for the banking
+customers. Therefore, Criteo individual-level uplift scores cannot be
+transferred to the banking population, and causal incremental
+retention improvement cannot be established for the banking dataset.
+
+Overall, the study supports an integrated risk-and-value framework for
+customer retention prioritization while identifying uplift modeling as
+an additional component that requires suitable treatment-response data
+from the target customer population.

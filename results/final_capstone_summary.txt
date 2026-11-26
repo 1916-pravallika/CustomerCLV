@@ -1,0 +1,112 @@
+CUSTOMER RETENTION ANALYTICS - FINAL RESULTS
+======================================================================
+
+RESEARCH QUESTION
+----------------------------------------------------------------------
+Can integrating retention-risk probability, relative customer value, and treatment-response information provide a more comprehensive framework for retention-targeting decisions than using a single customer measure?
+
+EXECUTIVE SUMMARY
+----------------------------------------------------------------------
+The results show that retention risk and relative customer value provide complementary information for customer-retention targeting. Risk-only targeting concentrates customers with higher predicted behavioral risk, while value-only targeting concentrates customers with higher relative customer value. Combining risk and value produces a targeting population that balances both dimensions. The external Criteo uplift experiment also demonstrates that treatment-response ranking can identify groups with different observed treatment-control differences when randomized treatment/control data are available. However, individual treatment uplift cannot be directly estimated for the banking customers because the banking dataset does not contain randomized treatment/control outcomes. Therefore, the complete three-component framework should be interpreted as a decision framework rather than causal evidence that adding uplift improves retention outcomes in the banking dataset.
+
+KEY PROJECT METRICS
+----------------------------------------------------------------------
+Total Customers: 10000
+Average Predicted Risk: 0.3302
+Average Customer Value Score: 50.01
+High-Value Customers: 1486
+High-Value Percentage: 14.86
+High-Priority Customers: 2001
+High-Risk + High-Value Customers: 3176
+High-Risk + High-Value Percentage: 31.76
+Best Risk Model: Logistic Regression
+Best Risk Model ROC-AUC: 0.7413
+
+
+RISK MODEL RESULTS
+----------------------------------------------------------------------
+              Model  Accuracy  Precision   Recall       F1  ROC_AUC   PR_AUC
+Logistic Regression    0.6780   0.142446 0.673469 0.235154 0.741346 0.180196
+      Random Forest    0.7735   0.145833 0.428571 0.217617 0.732344 0.194709
+  Gradient Boosting    0.9270   0.571429 0.027211 0.051948 0.731937 0.182606
+
+
+TOP RISK FEATURES
+----------------------------------------------------------------------
+                        Feature  Importance
+           average_transactions    0.111965
+             total_transactions    0.109400
+                      Frequency    0.107396
+historical_monthly_transactions    0.105896
+         Transaction_Volatility    0.045714
+                    Spend_Trend    0.043067
+              Transaction_Trend    0.042610
+          Login_Per_Transaction    0.042399
+               Spend_Volatility    0.042197
+                    Login_Trend    0.037813
+
+
+CUSTOMER VALUE MODEL RESULTS
+----------------------------------------------------------------------
+                        Model          MAE         RMSE        R2
+3-Month Recent Spend Baseline 27731.994255 34280.043693 -0.987132
+            Linear Regression 19870.095353 24320.426150 -0.000199
+                Random Forest 19896.864474 24378.931866 -0.005017
+            Gradient Boosting 20057.939040 24520.536576 -0.016726
+
+
+STRATEGY COMPARISON
+----------------------------------------------------------------------
+    Strategy  Top_10_Average_Risk  Top_10_Average_Value  Top_10_High_Value_Percentage  Top_10_High_Risk_High_Value_Percentage
+   Risk Only             0.730015             59.078658                          30.6                                    74.5
+  Value Only             0.454397             76.238707                         100.0                                    76.5
+Risk + Value             0.695808             66.893555                          52.8                                    93.9
+
+
+STRATEGY OVERLAP
+----------------------------------------------------------------------
+Strategy_A   Strategy_B  Top_10_Overlap_Count  Top_10_Overlap_Percentage  Top_10_Jaccard_Similarity  Top_20_Overlap_Count  Top_20_Overlap_Percentage  Top_20_Jaccard_Similarity
+ Risk Only   Value Only                   221                       22.1                   0.124227                   601                      30.05                   0.176817
+ Risk Only Risk + Value                   736                       73.6                   0.582278                  1494                      74.70                   0.596169
+Value Only Risk + Value                   396                       39.6                   0.246883                  1054                      52.70                   0.357773
+
+
+CRITEO UPLIFT EVALUATION
+----------------------------------------------------------------------
+ Targeted_Percentage  Customers_Targeted  Treatment_Customers  Control_Customers  Treatment_Conversions  Control_Conversions  Treatment_Conversion_Rate  Control_Conversion_Rate  Observed_Uplift  Incremental_Conversions
+                 1.0                 998                  430                568                      4                    5                   0.009302                 0.008803         0.000500                 0.214789
+                 5.0                4990                 2212               2778                     13                   10                   0.005877                 0.003600         0.002277                 5.037437
+                10.0                9980                 4179               5801                     19                   14                   0.004547                 0.002413         0.002133                 8.914498
+                20.0               19961                 7536              12425                     24                   18                   0.003185                 0.001449         0.001736                13.082656
+                30.0               29941                11553              18388                     30                   22                   0.002597                 0.001196         0.001400                16.177616
+                50.0               49902                18651              31251                     35                   34                   0.001877                 0.001088         0.000789                14.708361
+
+
+LIMITATIONS
+----------------------------------------------------------------------
+1. The banking dataset does not contain an explicit churn label.
+2. Retention risk was therefore defined using a future behavioral proxy based on transaction decline.
+3. The customer value measure is a relative Customer Value Score rather than traditional monetary CLV.
+4. Exact future-spend prediction showed weak predictive performance, so it was not treated as traditional CLV.
+5. The banking dataset does not contain randomized treatment/control outcomes.
+6. Criteo uplift scores cannot be transferred directly to individual banking customers.
+7. The Criteo dataset represents a different customer population and treatment setting.
+8. The banking risk model used a customer-level random train/test split rather than a strict temporal validation split.
+9. Risk and value weighting in the integrated framework are transparent starting assumptions rather than weights learned from a randomized retention experiment.
+
+
+FUTURE WORK
+----------------------------------------------------------------------
+1. Collect randomized retention-treatment and control outcomes for banking customers.
+2. Train an uplift model directly on banking retention data.
+3. Use monetary customer lifetime value when reliable revenue, margin, and retention-period information is available.
+4. Evaluate treatment cost and incremental profit.
+5. Perform temporal validation using future customer periods.
+6. Test alternative uplift algorithms such as S-learners, T-learners, X-learners, causal forests, or doubly robust methods.
+7. Use explainability methods such as SHAP to explain individual risk predictions.
+8. Evaluate the final system using business metrics such as incremental retention, incremental revenue, treatment cost, and return on retention investment.
+
+
+FINAL CONCLUSION
+----------------------------------------------------------------------
+The project demonstrates that customer retention targeting benefits from considering multiple dimensions of customer behavior. Retention risk and relative customer value provide complementary information, while uplift modeling provides an additional treatment-response perspective when randomized treatment/control data are available. The current banking dataset supports the risk-value integration but does not support direct causal measurement of banking-level treatment uplift. Therefore, the developed system should be viewed as an integrated retention decision framework and a foundation for future experimentation.
